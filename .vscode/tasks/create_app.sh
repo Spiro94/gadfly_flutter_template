@@ -55,6 +55,7 @@ find ../$1 -name '*.html' -exec sed -i '' -e "s/gadfly_flutter_template/$1/g" {}
 # Now that we have changed the app names, we can safely copy in the packages directory
 cp -R temp/template/packages ../$1/
 
+mkdir -p ../$1/supabase
 cp -R temp/template/supabase/migrations ../$1/supabase/
 cp -R temp/template/supabase/functions ../$1/supabase/
 cp temp/template/supabase/seed.sql ../$1/supabase/
