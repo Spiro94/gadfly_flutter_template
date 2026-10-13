@@ -17,8 +17,6 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.0.0
-  flutter_localizations:
-    sdk: flutter
   forui: ^0.27.5
   json_annotation: ^4.9.0
   logging: ^1.3.0

@@ -1,11 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-// This package should come with flutter, so we aren't depending on it
-// explicitly
-// ignore: depend_on_referenced_packages
-import 'package:flutter_localizations/flutter_localizations.dart'
-    hide GlobalMaterialLocalizations;
 import 'package:forui/forui.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
@@ -126,12 +121,11 @@ class App extends StatelessWidget {
           scrollBehavior: const MaterialScrollBehavior().copyWith(
             dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse},
           ),
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-            FLocalizations.delegate,
-          ],
+          // forui's list pairs it with the material_ui/cupertino_ui
+          // delegates its widgets look up; flutter_localizations' Cupertino
+          // delegate is a different type and leaves non-English locales
+          // without Cupertino localizations.
+          localizationsDelegates: FLocalizations.localizationsDelegates,
           locale: TranslationProvider.of(context).flutterLocale,
           supportedLocales: AppLocaleUtils.supportedLocales,
           routeInformationParser: router.defaultRouteParser(
