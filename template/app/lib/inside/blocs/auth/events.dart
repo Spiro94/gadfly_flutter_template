@@ -4,6 +4,13 @@ sealed class Auth_Event {}
 
 class Auth_Event_SignOut extends Auth_Event {}
 
+class Auth_Event_DeleteAccount extends Auth_Event {
+  Auth_Event_DeleteAccount({required this.errorMessageCompleter});
+
+  /// Completes with null on success, or a user-facing error message.
+  final Completer<String?> errorMessageCompleter;
+}
+
 class Auth_Event_AccessTokenAdded extends Auth_Event {
   Auth_Event_AccessTokenAdded({required this.accessToken});
   final String accessToken;

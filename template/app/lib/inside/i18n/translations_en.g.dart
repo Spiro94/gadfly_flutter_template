@@ -119,6 +119,8 @@ class Translations$home$en {
 
 	/// en: 'Home'
 	String get title => 'Home';
+
+	late final Translations$home$deleteAccount$en deleteAccount = Translations$home$deleteAccount$en._(_root);
 }
 
 // Path: resetPasswordLinkSent
@@ -192,6 +194,27 @@ class Translations$forgotPassword$form$en {
 	// Translations
 	late final Translations$forgotPassword$form$email$en email = Translations$forgotPassword$form$email$en._(_root);
 	late final Translations$forgotPassword$form$submit$en submit = Translations$forgotPassword$form$submit$en._(_root);
+}
+
+// Path: home.deleteAccount
+class Translations$home$deleteAccount$en {
+	Translations$home$deleteAccount$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Delete your account?'
+	String get title => 'Delete your account?';
+
+	/// en: 'Your account and all its data will be deleted. This cannot be undone.'
+	String get body => 'Your account and all its data will be deleted. This cannot be undone.';
+
+	/// en: 'Delete'
+	String get confirm => 'Delete';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
 }
 
 // Path: resetPasswordLinkSent.resend
@@ -578,6 +601,10 @@ extension on Translations {
 			'forgotPassword.form.email.error.invalid' => 'Please enter a valid email address.',
 			'forgotPassword.form.submit.label' => 'Reset Password',
 			'home.title' => 'Home',
+			'home.deleteAccount.title' => 'Delete your account?',
+			'home.deleteAccount.body' => 'Your account and all its data will be deleted. This cannot be undone.',
+			'home.deleteAccount.confirm' => 'Delete',
+			'home.deleteAccount.cancel' => 'Cancel',
 			'resetPasswordLinkSent.title' => 'Reset Password Link',
 			'resetPasswordLinkSent.subtitle' => 'Check your email for your reset password link.',
 			'resetPasswordLinkSent.resend.question' => 'Didn\'t receive a link?',

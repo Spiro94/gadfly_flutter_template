@@ -77,6 +77,17 @@ class Auth_Repository extends Repository_Base {
     await _guard(() => _supabaseClient.auth.signOut());
   }
 
+  /// Deletes the account and everything it owns, then signs out locally.
+  Future<void> deleteAccount() async {
+    log.info('deleteAccount');
+
+    await _guard(() async {
+      await _supabaseClient.functions.invoke('delete-account');
+      // The user is gone server side, so only clear the local session.
+      await _supabaseClient.auth.signOut(scope: SignOutScope.local);
+    });
+  }
+
   Future<void> signUp({required String email, required String password}) async {
     log.info('signUp');
     log.fine('email: ${SharedUtil_Redact.maskEmail(email)}');

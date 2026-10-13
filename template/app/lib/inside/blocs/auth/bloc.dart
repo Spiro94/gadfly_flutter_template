@@ -17,6 +17,7 @@ class Auth_Bloc extends Bloc_Base<Auth_Event, Auth_State> {
   }) : _authRepository = authRepository,
        super(initialState) {
     on<Auth_Event_SignOut>(_onSignOut, transformer: sequential());
+    on<Auth_Event_DeleteAccount>(_onDeleteAccount, transformer: droppable());
     on<Auth_Event_AccessTokenAdded>(
       _onAccessTokenAdded,
       transformer: sequential(),
@@ -44,6 +45,21 @@ class Auth_Bloc extends Bloc_Base<Auth_Event, Auth_State> {
     } finally {
       await _tokenRemoved(emit);
     }
+  }
+
+  Future<void> _onDeleteAccount(
+    Auth_Event_DeleteAccount event,
+    Emitter<Auth_State> emit,
+  ) async {
+    try {
+      await _authRepository.deleteAccount();
+    } catch (e, stackTrace) {
+      log.warning('${event.runtimeType}: error', e, stackTrace);
+      event.errorMessageCompleter.complete(authErrorMessageFrom(e));
+      return;
+    }
+    event.errorMessageCompleter.complete();
+    await _tokenRemoved(emit);
   }
 
   Future<void> _onAccessTokenAdded(

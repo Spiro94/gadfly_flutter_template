@@ -25,6 +25,11 @@ forgotPassword:
 
 home:
   title: 'Home'
+  deleteAccount:
+    title: 'Delete your account?'
+    body: 'Your account and all its data will be deleted. This cannot be undone.'
+    confirm: 'Delete'
+    cancel: 'Cancel'
 
 resetPasswordLinkSent:
   title: 'Reset Password Link'
