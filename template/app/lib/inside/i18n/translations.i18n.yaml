@@ -47,6 +47,9 @@ resetPassword:
       error:
         empty: 'Please enter a password.'
         invalid: 'Minimum 8 characters, upper and lower case, with at least one special character.'
+    confirmPassword:
+      label: 'Confirm password'
+      error: 'Passwords do not match.'
     submit:
       label: 'Reset Password'
       success: 'Your password was reset.'
@@ -86,6 +89,12 @@ signUp:
       error:
         empty: 'Please enter a password.'
         invalid: 'Minimum 8 characters, upper and lower case, with at least one special character.'
+    confirmPassword:
+      label: 'Confirm password'
+      error: 'Passwords do not match.'
+    legal:
+      label(rich): 'I accept the ${terms(Terms of Use)} and the ${privacy(Privacy Policy)}'
+      error: 'You must accept to create your account.'
     submit:
       label: 'Sign Up'
   resendEmailVerification:

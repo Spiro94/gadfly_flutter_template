@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../shared/models/auth_user.dart';
+import '../../../shared/util/legal.dart';
 import '../../../shared/util/redact.dart';
 import '../../client_providers/sentry/client_provider.dart';
 import '../../effect_providers/mixpanel/effect_provider.dart';
@@ -98,6 +99,11 @@ class Auth_Repository extends Repository_Base {
         email: email,
         emailRedirectTo: _signUpRedirectUrl,
         password: password,
+        // Copied into legal_acceptances by a trigger on auth.users.
+        data: {
+          'terms_version': termsVersion,
+          'privacy_version': privacyVersion,
+        },
       ),
     );
   }

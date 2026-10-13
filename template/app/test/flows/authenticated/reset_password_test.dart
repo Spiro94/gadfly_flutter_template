@@ -7,6 +7,7 @@ import 'package:gadfly_flutter_template/inside/blocs/reset_password/events.dart'
 import 'package:gadfly_flutter_template/inside/routes/authenticated/home/page.dart';
 import 'package:gadfly_flutter_template/inside/routes/authenticated/reset_password/widgets/button_submit.dart';
 import 'package:gadfly_flutter_template/inside/routes/authenticated/reset_password/widgets/input_email.dart';
+import 'package:gadfly_flutter_template/inside/routes/widgets/input_confirm_password.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../util/flow_config.dart';
@@ -18,8 +19,7 @@ void main() {
     FTDescription(
       descriptionType: 'STORY',
       directoryName: 'reset_password',
-      description:
-          '''As a user, I should be able to reset my password.''',
+      description: '''As a user, I should be able to reset my password.''',
       atScreenshotsLevel: true,
     ),
   ];
@@ -69,6 +69,18 @@ void main() {
             findsOneWidget,
             reason: 'password should be entered',
           );
+        },
+        expectedEvents: [],
+      );
+
+      await tester.screenshot(
+        description: 'confirm password',
+        actions: (actions) async {
+          await actions.userAction.enterText(
+            find.byType(Routes_Input_ConfirmPassword),
+            'Password123!',
+          );
+          await actions.testerAction.pumpAndSettle();
         },
         expectedEvents: [],
       );
@@ -292,6 +304,18 @@ void main() {
               findsOneWidget,
               reason: 'password should be entered',
             );
+          },
+          expectedEvents: [],
+        );
+
+        await tester.screenshot(
+          description: 'confirm password',
+          actions: (actions) async {
+            await actions.userAction.enterText(
+              find.byType(Routes_Input_ConfirmPassword),
+              'Password123!',
+            );
+            await actions.testerAction.pumpAndSettle();
           },
           expectedEvents: [],
         );

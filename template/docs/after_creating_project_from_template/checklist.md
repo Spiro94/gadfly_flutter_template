@@ -49,6 +49,14 @@ For the **production** build use these:
 
 ![Supabase credentials](images/supabase_credentials.png?raw=true)
 
+### Legal pages
+
+Sign-up requires accepting the terms of use and privacy policy. Point
+`termsUrl` and `privacyUrl` in `app/lib/shared/util/legal.dart` at your hosted
+pages, and bump `termsVersion` / `privacyVersion` whenever they change
+materially. The accepted versions are stored in `legal_acceptances`, which
+outlives account deletion as proof of consent.
+
 ### Sentry Credentials
 
 ![Sentry DSN](images/sentry_dsn.png?raw=true)
