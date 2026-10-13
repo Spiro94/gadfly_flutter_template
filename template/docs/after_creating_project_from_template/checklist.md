@@ -163,8 +163,13 @@ additional_redirect_urls = [
   # For Mobile (needs to be individually specified)
   "com.gadfly361.gadflyfluttertemplate.deep://deeplink-callback/#/deep/reset-password/",
   "com.gadfly361.gadflyfluttertemplate.deep://deeplink-callback/#/deep/verify-email/",
+  # Supabase Auth drops the fragment when matching, so the entries above never match
+  "com.gadfly361.gadflyfluttertemplate.deep://deeplink-callback/**",
 ]
 ```
+
+Add the same `deeplink-callback/**` wildcard to the production project's
+redirect URLs (Authentication → URL Configuration).
 
 Require email confirmation after signup under the `[auth.email] section:
 
