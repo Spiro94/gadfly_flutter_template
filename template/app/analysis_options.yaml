@@ -11,7 +11,6 @@ linter:
     empty_catches: false
     no_leading_underscores_for_local_identifiers: false
     non_constant_identifier_names: false
-    one_member_abstracts: false
     prefer_relative_imports: true
     public_member_api_docs: false
     sort_constructors_first: false
