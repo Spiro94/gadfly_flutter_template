@@ -68,10 +68,9 @@ class SharedUtil_Redact {
   /// stripped (keys are kept), so auth callback URIs can be logged safely.
   static String sanitizeUri(Uri uri) {
     final sanitized = uri.replace(
-      queryParameters:
-          uri.hasQuery
-              ? uri.queryParameters.map((key, _) => MapEntry(key, _redacted))
-              : null,
+      queryParameters: uri.hasQuery
+          ? uri.queryParameters.map((key, _) => MapEntry(key, _redacted))
+          : null,
       fragment: uri.hasFragment ? sanitizeFragment(uri.fragment) : null,
     );
 

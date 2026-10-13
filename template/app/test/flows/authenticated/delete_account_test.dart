@@ -2,12 +2,12 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 import 'package:flow_test/flow_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:gadfly_flutter_template/inside/blocs/auth/events.dart';
 import 'package:gadfly_flutter_template/inside/routes/authenticated/home/widgets/icon_delete_account.dart';
 import 'package:gadfly_flutter_template/inside/routes/unauthenticated/sign_in/page.dart';
 import 'package:gadfly_flutter_template/outside/repositories/auth/errors.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../util/flow_config.dart';
@@ -69,13 +69,11 @@ void main() {
       await tester.screenshot(
         description: 'tap confirm',
         arrangeBeforeActions: (arrange) {
+          when(() => arrange.mocks.repositories.authRepository.deleteAccount())
+              .thenAnswer((_) async {});
           when(
-            () => arrange.mocks.repositories.authRepository.deleteAccount(),
-          ).thenAnswer((_) async {});
-          when(
-            () =>
-                arrange.mocks.repositories.authRepository
-                    .updatesUsersInClients(),
+            () => arrange.mocks.repositories.authRepository
+                .updatesUsersInClients(),
           ).thenAnswer((_) async {});
         },
         actions: (actions) async {
@@ -126,9 +124,8 @@ void main() {
       await tester.screenshot(
         description: 'tap delete and confirm',
         arrangeBeforeActions: (arrange) {
-          when(
-            () => arrange.mocks.repositories.authRepository.deleteAccount(),
-          ).thenThrow(const Auth_Error(code: Auth_ErrorCode.network));
+          when(() => arrange.mocks.repositories.authRepository.deleteAccount())
+              .thenThrow(const Auth_Error(code: Auth_ErrorCode.network));
         },
         actions: (actions) async {
           await actions.userAction.tap(find.byType(Home_Icon_DeleteAccount));

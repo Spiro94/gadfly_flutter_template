@@ -1,8 +1,8 @@
 import 'package:flow_test/flow_test.dart';
-import 'package:flutter/material.dart';
 import 'package:gadfly_flutter_template/outside/effect_providers/all.dart';
 import 'package:gadfly_flutter_template/outside/repositories/all.dart';
 import 'package:gadfly_flutter_template/outside/theme/theme.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../app_builder.dart';
@@ -43,14 +43,13 @@ class MockedApp extends FTMockedApp<MocksContainer> {
     required String? deepLinkOverride,
     required OutsideTheme theme,
   }) : super(
-         appBuilder:
-             () async => await testAppBuilder(
-               key: key,
-               mocks: mocks,
-               accessToken: accessToken,
-               deepLinkOverride: deepLinkOverride,
-               theme: theme,
-             ),
+         appBuilder: () async => await testAppBuilder(
+           key: key,
+           mocks: mocks,
+           accessToken: accessToken,
+           deepLinkOverride: deepLinkOverride,
+           theme: theme,
+         ),
        );
 }
 
@@ -73,12 +72,10 @@ class MocksContainer {
   // to return our mocked effects. So be sure to mock the getEffect methos for
   // all new effect providers.
   void mockEffectProviderGetEffectMethods() {
-    when(
-      effectProviders.authChangeEffectProvider.getEffect,
-    ).thenReturn(effects.authChangeEffect);
+    when(effectProviders.authChangeEffectProvider.getEffect)
+        .thenReturn(effects.authChangeEffect);
 
-    when(
-      effectProviders.mixpanelEffectProvider.getEffect,
-    ).thenReturn(effects.mixpanelEffect);
+    when(effectProviders.mixpanelEffectProvider.getEffect)
+        .thenReturn(effects.mixpanelEffect);
   }
 }

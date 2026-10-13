@@ -11,11 +11,8 @@ import 'events.dart';
 import 'state.dart';
 
 class Auth_Bloc extends Bloc_Base<Auth_Event, Auth_State> {
-  Auth_Bloc({
-    required Auth_Repository authRepository,
-    required Auth_State initialState,
-  }) : _authRepository = authRepository,
-       super(initialState) {
+  Auth_Bloc({required this._authRepository, required Auth_State initialState})
+    : super(initialState) {
     on<Auth_Event_SignOut>(_onSignOut, transformer: sequential());
     on<Auth_Event_DeleteAccount>(_onDeleteAccount, transformer: droppable());
     on<Auth_Event_AccessTokenAdded>(

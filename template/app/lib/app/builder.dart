@@ -1,13 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 // This package should come with flutter, so we aren't depending on it
 // explicitly
 // ignore: depend_on_referenced_packages
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalMaterialLocalizations;
 import 'package:forui/forui.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../inside/blocs/auth/bloc.dart';
@@ -42,16 +43,12 @@ Future<Widget> appBuilder({
   _log.fine(
     'access token present: ${accessToken != null && accessToken.isNotEmpty}',
   );
-  final authState =
-      accessToken != null && accessToken.isNotEmpty
-          ? Auth_State(
-            status: Auth_Status.authenticated,
-            accessToken: accessToken,
-          )
-          : const Auth_State(
-            status: Auth_Status.unauthenticated,
-            accessToken: null,
-          );
+  final authState = accessToken != null && accessToken.isNotEmpty
+      ? Auth_State(status: Auth_Status.authenticated, accessToken: accessToken)
+      : const Auth_State(
+          status: Auth_Status.unauthenticated,
+          accessToken: null,
+        );
 
   // Special case: create AuthBloc outside of widget tree, because it is
   // required by AppRouter, which needs to be created above the widget tree.
@@ -143,20 +140,18 @@ class App extends StatelessWidget {
           routerDelegate: AutoRouterDelegate(
             router,
             rebuildStackOnDeepLink: true,
-            deepLinkBuilder:
-                (deepLink) => deepLinkHandler.handleDeepLink(
-                  deepLink: deepLink,
-                  deepLinkFragmentOverride: deepLinkFragmentOverride,
-                ),
-            navigatorObservers:
-                () => [
-                  AutoRouteObserver(),
-                  Mixpanel_Effect_RouteObserver(
-                    mixpanelEffect:
-                        effectProviders.mixpanelEffectProvider.getEffect(),
-                  ),
-                  SentryNavigatorObserver(),
-                ],
+            deepLinkBuilder: (deepLink) => deepLinkHandler.handleDeepLink(
+              deepLink: deepLink,
+              deepLinkFragmentOverride: deepLinkFragmentOverride,
+            ),
+            navigatorObservers: () => [
+              AutoRouteObserver(),
+              Mixpanel_Effect_RouteObserver(
+                mixpanelEffect: effectProviders.mixpanelEffectProvider
+                    .getEffect(),
+              ),
+              SentryNavigatorObserver(),
+            ],
           ),
         ),
       ),

@@ -44,11 +44,10 @@ class Sentry_ClientProvider extends ClientProvider_Base {
 
     return event.copyWith(
       message: scrubbedMessage,
-      breadcrumbs:
-          event.breadcrumbs
-              ?.map((breadcrumb) => _scrubBreadcrumb(breadcrumb, hint))
-              .nonNulls
-              .toList(),
+      breadcrumbs: event.breadcrumbs
+          ?.map((breadcrumb) => _scrubBreadcrumb(breadcrumb, hint))
+          .nonNulls
+          .toList(),
     );
   }
 

@@ -1,6 +1,6 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../shared/util/legal.dart';
@@ -40,22 +40,19 @@ class _SignUp_Checkbox_AcceptLegalState
     return FormField<bool>(
       initialValue: false,
       validator: (value) => (value ?? false) ? null : t.error,
-      builder:
-          (field) => FCheckbox(
-            label: Text.rich(
-              t.label(
-                terms:
-                    (text) =>
-                        TextSpan(text: text, style: link, recognizer: _terms),
-                privacy:
-                    (text) =>
-                        TextSpan(text: text, style: link, recognizer: _privacy),
-              ),
-            ),
-            value: field.value ?? false,
-            onChange: field.didChange,
-            error: field.errorText == null ? null : Text(field.errorText!),
+      builder: (field) => FCheckbox(
+        label: Text.rich(
+          t.label(
+            terms: (text) =>
+                TextSpan(text: text, style: link, recognizer: _terms),
+            privacy: (text) =>
+                TextSpan(text: text, style: link, recognizer: _privacy),
           ),
+        ),
+        value: field.value ?? false,
+        onChange: field.didChange,
+        error: field.errorText == null ? null : Text(field.errorText!),
+      ),
     );
   }
 }

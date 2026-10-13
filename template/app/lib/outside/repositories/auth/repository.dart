@@ -12,14 +12,11 @@ import 'errors.dart';
 
 class Auth_Repository extends Repository_Base {
   Auth_Repository({
-    required String deepLinkBaseUri,
-    required Mixpanel_EffectProvider mixpanelEffectProvider,
-    required Sentry_ClientProvider sentryClientProvider,
-    required SupabaseClient supabaseClient,
-  }) : _deepLinkBaseUri = deepLinkBaseUri,
-       _mixpanelEffectProvider = mixpanelEffectProvider,
-       _sentryClientProvider = sentryClientProvider,
-       _supabaseClient = supabaseClient;
+    required this._deepLinkBaseUri,
+    required this._mixpanelEffectProvider,
+    required this._sentryClientProvider,
+    required this._supabaseClient,
+  });
 
   final String _deepLinkBaseUri;
   final Mixpanel_EffectProvider _mixpanelEffectProvider;

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../outside/theme/theme.dart';
 import '../../../../../shared/mixins/logging.dart';
@@ -74,10 +74,9 @@ class _SignUp_Form_SignUpState extends State<SignUp_Form_SignUp> {
   Widget build(BuildContext context) {
     return Form(
       key: _formKey,
-      autovalidateMode:
-          _hasSubmittedBefore
-              ? AutovalidateMode.onUserInteraction
-              : AutovalidateMode.disabled,
+      autovalidateMode: _hasSubmittedBefore
+          ? AutovalidateMode.onUserInteraction
+          : AutovalidateMode.disabled,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

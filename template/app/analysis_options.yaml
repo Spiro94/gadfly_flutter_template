@@ -21,3 +21,7 @@ analyzer:
     flutter_style_todos: ignore
   exclude:
     - '**/*.g.dart'
+    - build/**
+    - android/**
+    - ios/**
+    - web/**

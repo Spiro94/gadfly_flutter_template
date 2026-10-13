@@ -1,11 +1,13 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../blocs/auth/bloc.dart';
 import '../../../../blocs/auth/events.dart';
 import '../../../../i18n/translations.g.dart';
+import '../../../widgets/dialog.dart';
 
 class Home_Icon_DeleteAccount extends StatelessWidget {
   const Home_Icon_DeleteAccount({super.key});
@@ -22,26 +24,25 @@ class Home_Icon_DeleteAccount extends StatelessWidget {
     final t = context.t.home.deleteAccount;
     final confirmed = await showFDialog<bool>(
       context: context,
-      builder:
-          (context, style, animation) => FDialog(
-            animation: animation,
-            title: Text(t.title),
-            body: Text(t.body),
-            actions: [
-              FButton(
-                key: const Key('confirm'),
-                variant: FButtonVariant.destructive,
-                onPress: () => Navigator.pop(context, true),
-                child: Text(t.confirm),
-              ),
-              FButton(
-                key: const Key('cancel'),
-                variant: FButtonVariant.outline,
-                onPress: () => Navigator.pop(context, false),
-                child: Text(t.cancel),
-              ),
-            ],
+      builder: (context, style, animation) => Routes_Dialog(
+        animation: animation,
+        title: Text(t.title),
+        body: Text(t.body),
+        actions: [
+          FButton(
+            key: const Key('confirm'),
+            variant: FButtonVariant.destructive,
+            onPress: () => Navigator.pop(context, true),
+            child: Text(t.confirm),
           ),
+          FButton(
+            key: const Key('cancel'),
+            variant: FButtonVariant.outline,
+            onPress: () => Navigator.pop(context, false),
+            child: Text(t.cancel),
+          ),
+        ],
+      ),
     );
     if (confirmed != true || !context.mounted) return;
 

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Repeats [password] so a typo doesn't lock the user out. Only checks the
 /// match; the password field validates the rules.
@@ -55,9 +55,8 @@ class _Routes_Input_ConfirmPasswordState
       formFieldKey: _fieldKey,
       control: FTextFieldControl.managed(controller: _controller),
       label: Text(widget.label),
-      validator:
-          (value) =>
-              value == widget.password.text ? null : widget.mismatchError,
+      validator: (value) =>
+          value == widget.password.text ? null : widget.mismatchError,
     );
   }
 }
