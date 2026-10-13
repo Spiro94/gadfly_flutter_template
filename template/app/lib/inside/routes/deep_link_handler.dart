@@ -200,12 +200,9 @@ class Routes_DeepLinkHandler with SharedMixin_Logging {
   void _displayErrorMessageInSnackBar({required String errorMessage}) {
     log.warning(errorMessage);
     try {
-      final scaffoldBackgroundColor =
-          foruiThemeData.scaffoldStyle.backgroundColor;
       Future.delayed(const Duration(milliseconds: 500), () {
         ScaffoldMessenger.of(appNavigatorKey.currentContext!).showSnackBar(
           SnackBar(
-            backgroundColor: scaffoldBackgroundColor,
             content: FAlert(
               title: Text(errorMessage),
               variant: FAlertVariant.destructive,

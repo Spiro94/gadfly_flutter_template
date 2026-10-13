@@ -30,10 +30,22 @@ final _foruiThemeData_light = FThemes.zinc.light.desktop;
 
 final _foruiThemeData_dark = FThemes.zinc.dark.desktop;
 
+// Snackbars only host an FAlert, which draws its own surface.
+const _snackBarTheme = SnackBarThemeData(
+  backgroundColor: Colors.transparent,
+  elevation: 0,
+);
+
 final _materialThemeData_light = _foruiThemeData_light
     .toApproximateMaterialTheme()
-    .copyWith(extensions: const [_tokenExtensions]);
+    .copyWith(
+      extensions: const [_tokenExtensions],
+      snackBarTheme: _snackBarTheme,
+    );
 
 final _materialThemeData_dark = _foruiThemeData_dark
     .toApproximateMaterialTheme()
-    .copyWith(extensions: const [_tokenExtensions]);
+    .copyWith(
+      extensions: const [_tokenExtensions],
+      snackBarTheme: _snackBarTheme,
+    );

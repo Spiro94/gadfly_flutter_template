@@ -23,12 +23,9 @@ class ResetPasswordLinkSent_Listener_StatusChange extends StatelessWidget {
         switch (state.status) {
           case ResetPassword_Status.resendResetPasswordLinkError:
             {
-              final scaffoldBackgroundColor =
-                  context.theme.scaffoldStyle.backgroundColor;
               if (state.errorMessage != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    backgroundColor: scaffoldBackgroundColor,
                     content: FAlert(
                       title: Text(state.errorMessage!),
                       variant: FAlertVariant.destructive,
@@ -39,11 +36,8 @@ class ResetPasswordLinkSent_Listener_StatusChange extends StatelessWidget {
             }
           case ResetPassword_Status.resendResetPasswordLinkSuccess:
             {
-              final scaffoldBackgroundColor =
-                  context.theme.scaffoldStyle.backgroundColor;
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  backgroundColor: scaffoldBackgroundColor,
                   content: FAlert(
                     title: Text(context.t.resetPasswordLinkSent.resend.success),
                     variant: FAlertVariant.primary,

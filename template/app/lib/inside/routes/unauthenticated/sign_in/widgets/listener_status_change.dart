@@ -17,12 +17,9 @@ class SignIn_Listener_StatusChange extends StatelessWidget {
       listener: (context, state) {
         switch (state.status) {
           case SignIn_Status.signInError:
-            final scaffoldBackgroundColor =
-                context.theme.scaffoldStyle.backgroundColor;
             if (state.errorMessage != null) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  backgroundColor: scaffoldBackgroundColor,
                   content: FAlert(
                     title: Text(state.errorMessage!),
                     variant: FAlertVariant.destructive,

@@ -21,12 +21,9 @@ class ForgotPassword_Listener_StatusChange extends StatelessWidget {
         switch (state.status) {
           case ResetPassword_Status.sendResetPasswordLinkError:
             {
-              final scaffoldBackgroundColor =
-                  context.theme.scaffoldStyle.backgroundColor;
               if (state.errorMessage != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    backgroundColor: scaffoldBackgroundColor,
                     content: FAlert(
                       title: Text(state.errorMessage!),
                       variant: FAlertVariant.destructive,
