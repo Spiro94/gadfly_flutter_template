@@ -24,11 +24,16 @@ class Routes_Scaffold extends StatelessWidget {
 
     return Stack(
       children: [
-        const SizedBox.expand(),
+        // Fill the gutters around constrained content (wide screens, e.g.
+        // iPad); otherwise they show the black window behind.
+        Positioned.fill(child: ColoredBox(color: bacgkroundColor)),
         Positioned.fill(
           left: horizontalInset,
           right: horizontalInset,
-          child: Scaffold(backgroundColor: bacgkroundColor, body: scaffold),
+          child: Scaffold(
+            backgroundColor: bacgkroundColor,
+            body: SafeArea(top: false, child: scaffold),
+          ),
         ),
       ],
     );
