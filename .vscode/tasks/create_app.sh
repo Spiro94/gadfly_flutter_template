@@ -39,6 +39,8 @@ rm -rf ../$1/supabase/
 # Copy over the directories we want from the flutter create command over to the project directory
 [ -d "temp/$1/android" ] && cp -R temp/$1/android ../$1/app
 [ -d "temp/$1/ios" ] && cp -R temp/$1/ios ../$1/app
+# Only HTTPS is used, so skip App Store Connect's export compliance question on every build
+[ -f "../$1/app/ios/Runner/Info.plist" ] && /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ../$1/app/ios/Runner/Info.plist
 [ -d "temp/$1/web" ] && cp -R temp/$1/web ../$1/app
 
 rm -f ../$1/app/web/index.html

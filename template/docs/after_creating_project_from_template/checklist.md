@@ -148,6 +148,16 @@ Update `app/ios/Runner/Info.plist` to include the following:
 </plist>
 ```
 
+### iOS release settings
+
+- `create_app.sh` sets `ITSAppUsesNonExemptEncryption` to `false` in
+  `Info.plist`, because the app only uses HTTPS. If you add custom
+  encryption, revisit this.
+- Use Swift Package Manager instead of CocoaPods:
+  `fvm flutter config --enable-swift-package-manager`. If an
+  `app/ios/Podfile` shows up, it's off.
+- Set your `DEVELOPMENT_TEAM` in Xcode before archiving.
+
 ## Step 5: Supabase directory
 
 ### Deep links in supabase
