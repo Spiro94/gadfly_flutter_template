@@ -49,7 +49,7 @@ dart pub global activate fvm
 
 ```sh
 # In the root directory
-fvm use 3.47.7
+fvm use 3.50.1
 ```
 
 This is used to ensure that everyone who is coding on the flutter project is using the same flutter version.
