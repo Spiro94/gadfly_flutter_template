@@ -8,9 +8,8 @@ import 'events.dart';
 import 'state.dart';
 
 class SignIn_Bloc extends Bloc_Base<SignIn_Event, SignIn_State> {
-  SignIn_Bloc({required Auth_Repository authRepository})
-    : _authRepository = authRepository,
-      super(
+  SignIn_Bloc({required this._authRepository})
+    : super(
         const SignIn_State(status: SignIn_Status.idle, errorMessage: null),
       ) {
     on<SignIn_Event_SignIn>(_onSignIn, transformer: sequential());

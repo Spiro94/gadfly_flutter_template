@@ -115,9 +115,8 @@ void main() {
         description: 'mock auth state change',
         arrangeBeforeActions: (arrange) {
           when(
-            () =>
-                arrange.mocks.repositories.authRepository
-                    .updatesUsersInClients(),
+            () => arrange.mocks.repositories.authRepository
+                .updatesUsersInClients(),
           ).thenAnswer((_) async {});
 
           arrange.mocks.effects.authChangeEffect.streamController?.add(

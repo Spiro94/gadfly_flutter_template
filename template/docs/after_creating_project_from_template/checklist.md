@@ -49,6 +49,14 @@ For the **production** build use these:
 
 ![Supabase credentials](images/supabase_credentials.png?raw=true)
 
+### Legal pages
+
+Sign-up requires accepting the terms of use and privacy policy. Point
+`termsUrl` and `privacyUrl` in `app/lib/shared/util/legal.dart` at your hosted
+pages, and bump `termsVersion` / `privacyVersion` whenever they change
+materially. The accepted versions are stored in `legal_acceptances`, which
+outlives account deletion as proof of consent.
+
 ### Sentry Credentials
 
 ![Sentry DSN](images/sentry_dsn.png?raw=true)
@@ -148,6 +156,16 @@ Update `app/ios/Runner/Info.plist` to include the following:
 </plist>
 ```
 
+### iOS release settings
+
+- `create_app.sh` sets `ITSAppUsesNonExemptEncryption` to `false` in
+  `Info.plist`, because the app only uses HTTPS. If you add custom
+  encryption, revisit this.
+- Use Swift Package Manager instead of CocoaPods:
+  `fvm flutter config --enable-swift-package-manager`. If an
+  `app/ios/Podfile` shows up, it's off.
+- Set your `DEVELOPMENT_TEAM` in Xcode before archiving.
+
 ## Step 5: Supabase directory
 
 ### Deep links in supabase
@@ -163,8 +181,13 @@ additional_redirect_urls = [
   # For Mobile (needs to be individually specified)
   "com.gadfly361.gadflyfluttertemplate.deep://deeplink-callback/#/deep/reset-password/",
   "com.gadfly361.gadflyfluttertemplate.deep://deeplink-callback/#/deep/verify-email/",
+  # Supabase Auth drops the fragment when matching, so the entries above never match
+  "com.gadfly361.gadflyfluttertemplate.deep://deeplink-callback/**",
 ]
 ```
+
+Add the same `deeplink-callback/**` wildcard to the production project's
+redirect URLs (Authentication → URL Configuration).
 
 Require email confirmation after signup under the `[auth.email] section:
 

@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../outside/theme/theme.dart';
 import '../../../../blocs/sign_up/bloc.dart';
 import '../../../../blocs/sign_up/events.dart';
 import '../../../../i18n/translations.g.dart';
+import '../../../widgets/dialog.dart';
 import 'input_email.dart';
 
 class SignUp_Link_ResendEmailVerification extends StatelessWidget {
@@ -31,11 +32,10 @@ class SignUp_Link_ResendEmailVerification extends StatelessWidget {
                 showAdaptiveDialog<void>(
                   context: context,
                   barrierDismissible: true,
-                  builder:
-                      (context) => BlocProvider.value(
-                        value: signUpBloc,
-                        child: const _Dialog(),
-                      ),
+                  builder: (context) => BlocProvider.value(
+                    value: signUpBloc,
+                    child: const _Dialog(),
+                  ),
                 );
               },
               child: Text(
@@ -80,8 +80,7 @@ class __DialogState extends State<_Dialog> {
 
   @override
   Widget build(BuildContext context) {
-    return FDialog(
-      direction: Axis.horizontal,
+    return Routes_Dialog(
       title: Text(context.t.signUp.resendEmailVerification.dialog.title),
       body: SignUp_Input_Email(controller: controller),
       actions: [

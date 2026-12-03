@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:gadfly_flutter_template/app/builder.dart';
 import 'package:gadfly_flutter_template/inside/i18n/translations.g.dart';
 import 'package:gadfly_flutter_template/outside/theme/theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'mocks/mocked_app.dart';
 

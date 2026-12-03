@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../shared/mixins/logging.dart';
 import '../../shared/util/redact.dart';
@@ -200,12 +200,9 @@ class Routes_DeepLinkHandler with SharedMixin_Logging {
   void _displayErrorMessageInSnackBar({required String errorMessage}) {
     log.warning(errorMessage);
     try {
-      final scaffoldBackgroundColor =
-          foruiThemeData.scaffoldStyle.backgroundColor;
       Future.delayed(const Duration(milliseconds: 500), () {
         ScaffoldMessenger.of(appNavigatorKey.currentContext!).showSnackBar(
           SnackBar(
-            backgroundColor: scaffoldBackgroundColor,
             content: FAlert(
               title: Text(errorMessage),
               variant: FAlertVariant.destructive,

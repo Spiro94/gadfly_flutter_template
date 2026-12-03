@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../blocs/reset_password/bloc.dart';
 import '../../../../blocs/reset_password/state.dart';
@@ -19,16 +19,12 @@ class ResetPassword_Listener_StatusChange extends StatelessWidget {
       child: child,
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
-        final scaffoldBackgroundColor =
-            context.theme.scaffoldStyle.backgroundColor;
-
         switch (state.status) {
           case ResetPassword_Status.resetPasswordError:
             {
               if (state.errorMessage != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    backgroundColor: scaffoldBackgroundColor,
                     content: FAlert(
                       title: Text(state.errorMessage!),
                       variant: FAlertVariant.destructive,
@@ -42,7 +38,6 @@ class ResetPassword_Listener_StatusChange extends StatelessWidget {
               context.router.navigate(const Home_Route());
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  backgroundColor: scaffoldBackgroundColor,
                   content: FAlert(
                     title: Text(context.t.resetPassword.form.submit.success),
                     variant: FAlertVariant.primary,

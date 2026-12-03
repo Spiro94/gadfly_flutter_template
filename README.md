@@ -26,7 +26,7 @@ brew install fvm
 # fvm --version
 # 4.0.5
 
-fvm install 3.44.2
+fvm install 3.50.1
 ```
 
 Then be sure to close your editor and reopen it. Run the following in a terminal at this projects path.
@@ -35,7 +35,7 @@ Then be sure to close your editor and reopen it. Run the following in a terminal
 fvm flutter version
 ```
 
-The version should be `3.44.2`.
+The version should be `3.50.1`.
 
 ### Supabase
 
