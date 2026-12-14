@@ -16,7 +16,7 @@ const _spacingTokens = ThemeSpacingTokens(
 );
 
 class ThemeSpacingTokens extends ThemeExtension<ThemeSpacingTokens>
-    with EquatableMixin {
+    with Equatable {
   const ThemeSpacingTokens({
     required this.zero,
     required this.xxxxSmall,
