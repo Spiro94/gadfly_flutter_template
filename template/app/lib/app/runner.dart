@@ -1,8 +1,8 @@
 // coverage:ignore-file
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -81,13 +81,12 @@ Future<void> appRunner({required AppConfiguration configuration}) async {
   Bloc.observer = Blocs_Observer();
 
   // Get access token if there is one
-  final accessToken =
-      clientProviders
-          .supabaseClientProvider
-          .client
-          .auth
-          .currentSession
-          ?.accessToken;
+  final accessToken = clientProviders
+      .supabaseClientProvider
+      .client
+      .auth
+      .currentSession
+      ?.accessToken;
 
   // If an access token exists, then update the users in clients
   if (accessToken != null && accessToken.isNotEmpty) {

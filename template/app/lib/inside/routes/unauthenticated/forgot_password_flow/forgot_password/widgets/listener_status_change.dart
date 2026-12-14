@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../blocs/reset_password/bloc.dart';
 import '../../../../../blocs/reset_password/state.dart';
@@ -21,12 +21,9 @@ class ForgotPassword_Listener_StatusChange extends StatelessWidget {
         switch (state.status) {
           case ResetPassword_Status.sendResetPasswordLinkError:
             {
-              final scaffoldBackgroundColor =
-                  context.theme.scaffoldStyle.backgroundColor;
               if (state.errorMessage != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    backgroundColor: scaffoldBackgroundColor,
                     content: FAlert(
                       title: Text(state.errorMessage!),
                       variant: FAlertVariant.destructive,

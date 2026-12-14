@@ -9,9 +9,8 @@ import 'state.dart';
 
 class ResetPassword_Bloc
     extends Bloc_Base<ResetPassword_Event, ResetPassword_State> {
-  ResetPassword_Bloc({required Auth_Repository authRepository})
-    : _authRepository = authRepository,
-      super(
+  ResetPassword_Bloc({required this._authRepository})
+    : super(
         const ResetPassword_State(
           status: ResetPassword_Status.idle,
           errorMessage: null,

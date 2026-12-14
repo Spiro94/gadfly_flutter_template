@@ -1,10 +1,12 @@
 import 'package:flow_test/flow_test.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:forui/forui.dart';
 import 'package:gadfly_flutter_template/inside/blocs/sign_up/events.dart';
 import 'package:gadfly_flutter_template/inside/routes/unauthenticated/sign_up/widgets/button_submit.dart';
 import 'package:gadfly_flutter_template/inside/routes/unauthenticated/sign_up/widgets/input_email.dart';
 import 'package:gadfly_flutter_template/inside/routes/unauthenticated/sign_up/widgets/input_password.dart';
+import 'package:gadfly_flutter_template/inside/routes/widgets/input_confirm_password.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../util/flow_config.dart';
@@ -82,6 +84,35 @@ void main() {
             findsOneWidget,
             reason: 'password should be entered',
           );
+        },
+        expectedEvents: [],
+      );
+
+      await tester.screenshot(
+        description: 'confirm password',
+        actions: (actions) async {
+          await actions.userAction.enterText(
+            find.byType(Routes_Input_ConfirmPassword),
+            'Password123!',
+          );
+          await actions.testerAction.pumpAndSettle();
+        },
+        expectedEvents: [],
+      );
+
+      await tester.screenshot(
+        description: 'accept terms',
+        actions: (actions) async {
+          await actions.userAction.tap(
+            // The box itself: the label's center is a link.
+            find
+                .descendant(
+                  of: find.byType(FCheckbox),
+                  matching: find.byType(DecoratedBox),
+                )
+                .first,
+          );
+          await actions.testerAction.pumpAndSettle();
         },
         expectedEvents: [],
       );
@@ -180,6 +211,11 @@ void main() {
               find.text('Please enter a password.'),
               findsOneWidget,
               reason: 'Should see password empty error',
+            );
+            expectations.expect(
+              find.text('You must accept to create your account.'),
+              findsOneWidget,
+              reason: 'Should see terms not accepted error',
             );
           },
           expectedEvents: [
@@ -325,6 +361,80 @@ void main() {
     );
 
     flowTest(
+      'password_mismatch',
+      config: createFlowConfig(hasAccessToken: false),
+      descriptions: [
+        ...baseDescriptions,
+        failureDescription,
+        FTDescription(
+          descriptionType: 'scenario',
+          directoryName: 'password_mismatch',
+          description: '''The password confirmation does not match''',
+        ),
+      ],
+      test: (tester) async {
+        await tester.setUp(
+          arrangeBeforePumpApp: arrangeBeforeWarpToSignUp,
+          warp: warpToSignUp,
+        );
+
+        await tester.screenshot(
+          description: 'enter passwords',
+          actions: (actions) async {
+            await actions.userAction.enterText(
+              find.byType(SignUp_Input_Password),
+              'Password123!',
+            );
+            await actions.userAction.enterText(
+              find.byType(Routes_Input_ConfirmPassword),
+              'Password123?',
+            );
+            await actions.testerAction.pumpAndSettle();
+          },
+          expectedEvents: [],
+        );
+
+        await tester.screenshot(
+          description: 'tap submit',
+          actions: (actions) async {
+            await actions.userAction.tap(find.byType(SignUp_Button_Submit));
+            await actions.testerAction.pumpAndSettle();
+          },
+          expectations: (expectations) {
+            expectations.expect(
+              find.text('Passwords do not match.'),
+              findsOneWidget,
+              reason: 'Should see password mismatch error',
+            );
+          },
+          expectedEvents: [
+            '[sign_up_form_sign_up] INFO: submitting form',
+            '[sign_up_form_sign_up] WARNING: form not valid',
+          ],
+        );
+
+        await tester.screenshot(
+          description: 'fix password to match',
+          actions: (actions) async {
+            await actions.userAction.enterText(
+              find.byType(SignUp_Input_Password),
+              'Password123?',
+            );
+            await actions.testerAction.pumpAndSettle();
+          },
+          expectations: (expectations) {
+            expectations.expect(
+              find.text('Passwords do not match.'),
+              findsNothing,
+              reason: 'Mismatch error should clear once they match',
+            );
+          },
+          expectedEvents: [],
+        );
+      },
+    );
+
+    flowTest(
       'http_error',
       config: createFlowConfig(hasAccessToken: false),
       descriptions: [
@@ -384,6 +494,35 @@ void main() {
               findsOneWidget,
               reason: 'password should be entered',
             );
+          },
+          expectedEvents: [],
+        );
+
+        await tester.screenshot(
+          description: 'confirm password',
+          actions: (actions) async {
+            await actions.userAction.enterText(
+              find.byType(Routes_Input_ConfirmPassword),
+              'Password123!',
+            );
+            await actions.testerAction.pumpAndSettle();
+          },
+          expectedEvents: [],
+        );
+
+        await tester.screenshot(
+          description: 'accept terms',
+          actions: (actions) async {
+            await actions.userAction.tap(
+              // The box itself: the label's center is a link.
+              find
+                  .descendant(
+                    of: find.byType(FCheckbox),
+                    matching: find.byType(DecoratedBox),
+                  )
+                  .first,
+            );
+            await actions.testerAction.pumpAndSettle();
           },
           expectedEvents: [],
         );

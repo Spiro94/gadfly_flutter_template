@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../shared/models/auth_user.dart';
+import '../../../shared/util/legal.dart';
 import '../../../shared/util/redact.dart';
 import '../../client_providers/sentry/client_provider.dart';
 import '../../effect_providers/mixpanel/effect_provider.dart';
@@ -11,14 +12,11 @@ import 'errors.dart';
 
 class Auth_Repository extends Repository_Base {
   Auth_Repository({
-    required String deepLinkBaseUri,
-    required Mixpanel_EffectProvider mixpanelEffectProvider,
-    required Sentry_ClientProvider sentryClientProvider,
-    required SupabaseClient supabaseClient,
-  }) : _deepLinkBaseUri = deepLinkBaseUri,
-       _mixpanelEffectProvider = mixpanelEffectProvider,
-       _sentryClientProvider = sentryClientProvider,
-       _supabaseClient = supabaseClient;
+    required this._deepLinkBaseUri,
+    required this._mixpanelEffectProvider,
+    required this._sentryClientProvider,
+    required this._supabaseClient,
+  });
 
   final String _deepLinkBaseUri;
   final Mixpanel_EffectProvider _mixpanelEffectProvider;
@@ -77,6 +75,17 @@ class Auth_Repository extends Repository_Base {
     await _guard(() => _supabaseClient.auth.signOut());
   }
 
+  /// Deletes the account and everything it owns, then signs out locally.
+  Future<void> deleteAccount() async {
+    log.info('deleteAccount');
+
+    await _guard(() async {
+      await _supabaseClient.functions.invoke('delete-account');
+      // The user is gone server side, so only clear the local session.
+      await _supabaseClient.auth.signOut(scope: SignOutScope.local);
+    });
+  }
+
   Future<void> signUp({required String email, required String password}) async {
     log.info('signUp');
     log.fine('email: ${SharedUtil_Redact.maskEmail(email)}');
@@ -87,6 +96,11 @@ class Auth_Repository extends Repository_Base {
         email: email,
         emailRedirectTo: _signUpRedirectUrl,
         password: password,
+        // Copied into legal_acceptances by a trigger on auth.users.
+        data: {
+          'terms_version': termsVersion,
+          'privacy_version': privacyVersion,
+        },
       ),
     );
   }

@@ -39,6 +39,8 @@ rm -rf ../$1/supabase/
 # Copy over the directories we want from the flutter create command over to the project directory
 [ -d "temp/$1/android" ] && cp -R temp/$1/android ../$1/app
 [ -d "temp/$1/ios" ] && cp -R temp/$1/ios ../$1/app
+# Only HTTPS is used, so skip App Store Connect's export compliance question on every build
+[ -f "../$1/app/ios/Runner/Info.plist" ] && /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ../$1/app/ios/Runner/Info.plist
 [ -d "temp/$1/web" ] && cp -R temp/$1/web ../$1/app
 
 rm -f ../$1/app/web/index.html
@@ -53,6 +55,7 @@ find ../$1 -name '*.html' -exec sed -i '' -e "s/gadfly_flutter_template/$1/g" {}
 # Now that we have changed the app names, we can safely copy in the packages directory
 cp -R temp/template/packages ../$1/
 
+mkdir -p ../$1/supabase
 cp -R temp/template/supabase/migrations ../$1/supabase/
 cp -R temp/template/supabase/functions ../$1/supabase/
 cp temp/template/supabase/seed.sql ../$1/supabase/

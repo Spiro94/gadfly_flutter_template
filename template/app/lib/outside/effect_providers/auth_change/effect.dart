@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../shared/mixins/logging.dart';

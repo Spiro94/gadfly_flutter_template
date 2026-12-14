@@ -119,6 +119,8 @@ class Translations$home$en {
 
 	/// en: 'Home'
 	String get title => 'Home';
+
+	late final Translations$home$deleteAccount$en deleteAccount = Translations$home$deleteAccount$en._(_root);
 }
 
 // Path: resetPasswordLinkSent
@@ -194,6 +196,27 @@ class Translations$forgotPassword$form$en {
 	late final Translations$forgotPassword$form$submit$en submit = Translations$forgotPassword$form$submit$en._(_root);
 }
 
+// Path: home.deleteAccount
+class Translations$home$deleteAccount$en {
+	Translations$home$deleteAccount$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Delete your account?'
+	String get title => 'Delete your account?';
+
+	/// en: 'Your account and all its data will be deleted. This cannot be undone.'
+	String get body => 'Your account and all its data will be deleted. This cannot be undone.';
+
+	/// en: 'Delete'
+	String get confirm => 'Delete';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+}
+
 // Path: resetPasswordLinkSent.resend
 class Translations$resetPasswordLinkSent$resend$en {
 	Translations$resetPasswordLinkSent$resend$en._(this._root);
@@ -220,6 +243,7 @@ class Translations$resetPassword$form$en {
 
 	// Translations
 	late final Translations$resetPassword$form$password$en password = Translations$resetPassword$form$password$en._(_root);
+	late final Translations$resetPassword$form$confirmPassword$en confirmPassword = Translations$resetPassword$form$confirmPassword$en._(_root);
 	late final Translations$resetPassword$form$submit$en submit = Translations$resetPassword$form$submit$en._(_root);
 }
 
@@ -271,6 +295,8 @@ class Translations$signUp$form$en {
 	// Translations
 	late final Translations$signUp$form$email$en email = Translations$signUp$form$email$en._(_root);
 	late final Translations$signUp$form$password$en password = Translations$signUp$form$password$en._(_root);
+	late final Translations$signUp$form$confirmPassword$en confirmPassword = Translations$signUp$form$confirmPassword$en._(_root);
+	late final Translations$signUp$form$legal$en legal = Translations$signUp$form$legal$en._(_root);
 	late final Translations$signUp$form$submit$en submit = Translations$signUp$form$submit$en._(_root);
 }
 
@@ -332,6 +358,21 @@ class Translations$resetPassword$form$password$en {
 	String get label => 'Password';
 
 	late final Translations$resetPassword$form$password$error$en error = Translations$resetPassword$form$password$error$en._(_root);
+}
+
+// Path: resetPassword.form.confirmPassword
+class Translations$resetPassword$form$confirmPassword$en {
+	Translations$resetPassword$form$confirmPassword$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Confirm password'
+	String get label => 'Confirm password';
+
+	/// en: 'Passwords do not match.'
+	String get error => 'Passwords do not match.';
 }
 
 // Path: resetPassword.form.submit
@@ -421,6 +462,41 @@ class Translations$signUp$form$password$en {
 	String get label => 'Password';
 
 	late final Translations$signUp$form$password$error$en error = Translations$signUp$form$password$error$en._(_root);
+}
+
+// Path: signUp.form.confirmPassword
+class Translations$signUp$form$confirmPassword$en {
+	Translations$signUp$form$confirmPassword$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Confirm password'
+	String get label => 'Confirm password';
+
+	/// en: 'Passwords do not match.'
+	String get error => 'Passwords do not match.';
+}
+
+// Path: signUp.form.legal
+class Translations$signUp$form$legal$en {
+	Translations$signUp$form$legal$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'I accept the ${terms(Terms of Use)} and the ${privacy(Privacy Policy)}'
+	TextSpan label({required InlineSpanBuilder terms, required InlineSpanBuilder privacy}) => TextSpan(children: [
+		const TextSpan(text: 'I accept the '),
+		terms('Terms of Use'),
+		const TextSpan(text: ' and the '),
+		privacy('Privacy Policy'),
+	]);
+
+	/// en: 'You must accept to create your account.'
+	String get error => 'You must accept to create your account.';
 }
 
 // Path: signUp.form.submit
@@ -578,6 +654,10 @@ extension on Translations {
 			'forgotPassword.form.email.error.invalid' => 'Please enter a valid email address.',
 			'forgotPassword.form.submit.label' => 'Reset Password',
 			'home.title' => 'Home',
+			'home.deleteAccount.title' => 'Delete your account?',
+			'home.deleteAccount.body' => 'Your account and all its data will be deleted. This cannot be undone.',
+			'home.deleteAccount.confirm' => 'Delete',
+			'home.deleteAccount.cancel' => 'Cancel',
 			'resetPasswordLinkSent.title' => 'Reset Password Link',
 			'resetPasswordLinkSent.subtitle' => 'Check your email for your reset password link.',
 			'resetPasswordLinkSent.resend.question' => 'Didn\'t receive a link?',
@@ -587,6 +667,8 @@ extension on Translations {
 			'resetPassword.form.password.label' => 'Password',
 			'resetPassword.form.password.error.empty' => 'Please enter a password.',
 			'resetPassword.form.password.error.invalid' => 'Minimum 8 characters, upper and lower case, with at least one special character.',
+			'resetPassword.form.confirmPassword.label' => 'Confirm password',
+			'resetPassword.form.confirmPassword.error' => 'Passwords do not match.',
 			'resetPassword.form.submit.label' => 'Reset Password',
 			'resetPassword.form.submit.success' => 'Your password was reset.',
 			'signIn.title' => 'Sign In',
@@ -608,6 +690,10 @@ extension on Translations {
 			'signUp.form.password.label' => 'Password',
 			'signUp.form.password.error.empty' => 'Please enter a password.',
 			'signUp.form.password.error.invalid' => 'Minimum 8 characters, upper and lower case, with at least one special character.',
+			'signUp.form.confirmPassword.label' => 'Confirm password',
+			'signUp.form.confirmPassword.error' => 'Passwords do not match.',
+			'signUp.form.legal.label' => ({required InlineSpanBuilder terms, required InlineSpanBuilder privacy}) => TextSpan(children: [ const TextSpan(text: 'I accept the '), terms('Terms of Use'), const TextSpan(text: ' and the '), privacy('Privacy Policy'), ]), 
+			'signUp.form.legal.error' => 'You must accept to create your account.',
 			'signUp.form.submit.label' => 'Sign Up',
 			'signUp.resendEmailVerification.question' => 'Still need to verify you email?',
 			'signUp.resendEmailVerification.action' => 'Resend',

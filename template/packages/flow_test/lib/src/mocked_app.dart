@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flow_test/flow_test.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template ftMockedApp}
 /// The [FTMockedApp] is a simple class that takes an [appBuilder] to ensure

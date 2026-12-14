@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../blocs/sign_up/bloc.dart';
 import '../../../../blocs/sign_up/state.dart';
@@ -18,16 +18,12 @@ class SignUp_Listener_StatusChange extends StatelessWidget {
     return BlocListener<SignUp_Bloc, SignUp_State>(
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
-        final scaffoldBackgroundColor =
-            context.theme.scaffoldStyle.backgroundColor;
-
         switch (state.status) {
           case SignUp_Status.signUpError:
           case SignUp_Status.resendEmailVerificationLinkError:
             if (state.errorMessage != null) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  backgroundColor: scaffoldBackgroundColor,
                   content: FAlert(
                     title: Text(state.errorMessage!),
                     variant: FAlertVariant.destructive,
@@ -40,7 +36,6 @@ class SignUp_Listener_StatusChange extends StatelessWidget {
             {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  backgroundColor: scaffoldBackgroundColor,
                   content: FAlert(
                     title: Text(
                       context

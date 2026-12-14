@@ -142,8 +142,9 @@ class FTTester<M> {
       _testerAction,
       screenshotPath,
       devices: [_activeDevice],
-      // don't pump
-      customPump: (wt) async {},
+      // One frame, so images decoded while priming assets get painted. Not
+      // pumpAndSettle: the screen may be mid-animation on purpose.
+      customPump: (wt) => wt.pump(),
     );
   }
 }

@@ -7,3 +7,5 @@ analyzer:
     flutter_style_todos: ignore
   exclude:
     - '**/*.g.dart'
+    - build/**
+    - web/**

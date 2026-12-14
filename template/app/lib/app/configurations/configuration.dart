@@ -41,11 +41,10 @@ class AppConfiguration {
       'mixpanel.environment': mixpanel.environment,
     };
 
-    final placeholders =
-        values.entries
-            .where((entry) => entry.value?.contains('CHANGE_ME') ?? false)
-            .map((entry) => entry.key)
-            .toList();
+    final placeholders = values.entries
+        .where((entry) => entry.value?.contains('CHANGE_ME') ?? false)
+        .map((entry) => entry.key)
+        .toList();
 
     if (placeholders.isNotEmpty) {
       throw StateError(

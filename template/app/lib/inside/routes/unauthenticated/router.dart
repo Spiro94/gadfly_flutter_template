@@ -1,5 +1,5 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../widgets/listener_auth_status_change.dart';
 import '../widgets/listener_supabase_auth_change.dart';

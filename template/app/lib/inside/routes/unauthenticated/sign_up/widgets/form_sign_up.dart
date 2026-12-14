@@ -1,11 +1,14 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../outside/theme/theme.dart';
 import '../../../../../shared/mixins/logging.dart';
 import '../../../../blocs/sign_up/bloc.dart';
 import '../../../../blocs/sign_up/events.dart';
+import '../../../../i18n/translations.g.dart';
+import '../../../widgets/input_confirm_password.dart';
 import 'button_submit.dart';
+import 'checkbox_accept_legal.dart';
 import 'input_email.dart';
 import 'input_password.dart';
 
@@ -71,10 +74,9 @@ class _SignUp_Form_SignUpState extends State<SignUp_Form_SignUp> {
   Widget build(BuildContext context) {
     return Form(
       key: _formKey,
-      autovalidateMode:
-          _hasSubmittedBefore
-              ? AutovalidateMode.onUserInteraction
-              : AutovalidateMode.disabled,
+      autovalidateMode: _hasSubmittedBefore
+          ? AutovalidateMode.onUserInteraction
+          : AutovalidateMode.disabled,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,6 +85,14 @@ class _SignUp_Form_SignUpState extends State<SignUp_Form_SignUp> {
           SignUp_Input_Email(controller: emailController),
           SizedBox(height: context.tokens.spacing.medium),
           SignUp_Input_Password(controller: passwordController),
+          SizedBox(height: context.tokens.spacing.medium),
+          Routes_Input_ConfirmPassword(
+            password: passwordController,
+            label: context.t.signUp.form.confirmPassword.label,
+            mismatchError: context.t.signUp.form.confirmPassword.error,
+          ),
+          SizedBox(height: context.tokens.spacing.medium),
+          const SignUp_Checkbox_AcceptLegal(),
           SizedBox(height: context.tokens.spacing.medium),
           SignUp_Button_Submit(onSubmit: _onSubmit),
           SizedBox(height: context.tokens.spacing.medium),

@@ -12,6 +12,7 @@ dependencies:
   flutter_test:
     sdk: flutter
   golden_toolkit: ^0.15.0
+  material_ui: ^1.6.0
   meta: ^1.15.0
 
 dev_dependencies:

@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../outside/theme/theme.dart';
 import '../../../../../shared/mixins/logging.dart';
 import '../../../../blocs/reset_password/bloc.dart';
 import '../../../../blocs/reset_password/events.dart';
+import '../../../../i18n/translations.g.dart';
+import '../../../widgets/input_confirm_password.dart';
 import 'button_submit.dart';
 import 'input_email.dart';
 
@@ -65,16 +67,21 @@ class _ResetPassword_Form_ResetPasswordState
   Widget build(BuildContext context) {
     return Form(
       key: _formKey,
-      autovalidateMode:
-          _hasSubmittedBefore
-              ? AutovalidateMode.onUserInteraction
-              : AutovalidateMode.disabled,
+      autovalidateMode: _hasSubmittedBefore
+          ? AutovalidateMode.onUserInteraction
+          : AutovalidateMode.disabled,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(height: context.tokens.spacing.medium),
           ResetPassword_Input_Password(controller: passwordController),
+          SizedBox(height: context.tokens.spacing.medium),
+          Routes_Input_ConfirmPassword(
+            password: passwordController,
+            label: context.t.resetPassword.form.confirmPassword.label,
+            mismatchError: context.t.resetPassword.form.confirmPassword.error,
+          ),
           SizedBox(height: context.tokens.spacing.medium),
           ResetPassword_Button_Submit(onSubmit: _onSubmit),
           SizedBox(height: context.tokens.spacing.medium),
