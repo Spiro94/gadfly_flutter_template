@@ -8,7 +8,7 @@ const _radiusTokens = ThemeRadiusTokens(
 );
 
 class ThemeRadiusTokens extends ThemeExtension<ThemeRadiusTokens>
-    with EquatableMixin {
+    with Equatable {
   const ThemeRadiusTokens({
     required this.zero,
     required this.small,

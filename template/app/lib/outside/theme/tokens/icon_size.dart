@@ -9,7 +9,7 @@ const _iconSizeTokens = ThemeIconSizeTokens(
 );
 
 class ThemeIconSizeTokens extends ThemeExtension<ThemeIconSizeTokens>
-    with EquatableMixin {
+    with Equatable {
   const ThemeIconSizeTokens({
     required this.xSmall,
     required this.small,

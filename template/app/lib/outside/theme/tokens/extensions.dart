@@ -12,7 +12,7 @@ extension ThemeTokensBuildContext on BuildContext {
 }
 
 class ThemeTokenExtensions extends ThemeExtension<ThemeTokenExtensions>
-    with EquatableMixin {
+    with Equatable {
   const ThemeTokenExtensions({
     required this.iconSize,
     required this.radius,
